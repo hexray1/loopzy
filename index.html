@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOOPZY — Photo Magic + Dost Challenge + Daily Gift</title>
+<meta name="description" content="LOOPZY: photo magic banao, dost ko daily quiz me challenge karo, roz gift jeeto. Telegram Mini App.">
+<meta name="theme-color" content="#0b0b18">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23ff4ecd' stroke-width='14'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main class="app">
+  <header class="topbar">
+    <div class="logo"><span class="logo-ring"></span>LOOPZY</div>
+    <div class="top-actions">
+      <div class="coin-pill" title="Coins">🪙 <b id="coinBalance">0</b></div>
+      <button id="langToggle" class="lang-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <p id="greeting" class="greeting"></p>
+  <div id="refBanner" class="ref-banner" hidden></div>
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1 data-i18n="heroTitle">Photo Magic.<br>Dost Challenge.<br>Daily Gift.</h1>
+      <p data-i18n="heroSub">Ek tap me photo ko kamaal banao, dost ko harao, roz gift lo.</p>
+    </div>
+    <div class="engine-grid">
+      <button class="engine-card create" data-go="create" type="button">
+        <span class="engine-emoji">✨</span>
+        <span class="engine-name" data-i18n="createName">CREATE</span>
+        <span class="engine-desc" data-i18n="createDesc">Photo magic banao aur share karo</span>
+        <span class="engine-meta" id="freeLeftMeta"></span>
+      </button>
+      <button class="engine-card challenge" data-go="challenge" type="button">
+        <span class="engine-emoji">⚔️</span>
+        <span class="engine-name" data-i18n="challengeName">CHALLENGE</span>
+        <span class="engine-desc" data-i18n="challengeDesc">Aaj ka quiz — dost ko harao</span>
+        <span class="engine-meta" id="quizMeta"></span>
+      </button>
+      <button class="engine-card gift" data-go="gift" type="button">
+        <span class="engine-emoji">🎁</span>
+        <span class="engine-name" data-i18n="giftName">GIFT</span>
+        <span class="engine-desc" data-i18n="giftDesc">Roz ka gift aur streak</span>
+        <span class="engine-meta" id="giftMeta"></span>
+      </button>
+    </div>
+    <p class="fineprint" data-i18n="fineprint">Coins sirf LOOPZY ke andar credits ke liye hain — paisa, token ya earning ka koi vaada nahi.</p>
+  </section>
+
+  <!-- CREATE -->
+  <section id="view-create" class="view" hidden>
+    <h2 data-i18n="createTitle">✨ Photo Magic</h2>
+    <div class="canvas-wrap">
+      <canvas id="photoCanvas" width="1080" height="1080"></canvas>
+      <div id="canvasEmpty" class="canvas-empty">
+        <span>📸</span>
+        <p data-i18n="uploadHint">Apni photo chuno, magic hum karenge</p>
+      </div>
+    </div>
+    <label class="primary-btn file-btn">
+      <span data-i18n="choosePhoto">Photo Chuno</span>
+      <input id="photoInput" type="file" accept="image/*" hidden>
+    </label>
+    <div id="templateRow" class="template-row" role="listbox" aria-label="Templates"></div>
+    <div class="action-row">
+      <button id="downloadBtn" class="secondary-btn" type="button" disabled data-i18n="download">⬇ Download</button>
+      <button id="shareResultBtn" class="primary-btn" type="button" disabled data-i18n="share">Share Karo</button>
+    </div>
+    <button id="meraWalaBtn" class="ghost-btn" type="button" data-i18n="meraWala">🔗 “Mera Wala Banao” invite link copy karo</button>
+    <p class="meta-line" id="createMeta"></p>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section id="view-challenge" class="view" hidden>
+    <h2 data-i18n="challengeTitle">⚔️ Aaj Ka Challenge</h2>
+    <div id="quizIntro" class="card">
+      <p data-i18n="quizIntro">5 sawal. Har sawal 15 second. Score share karo, dost ko harao.</p>
+      <button id="startQuizBtn" class="primary-btn big" type="button" data-i18n="startQuiz">Quiz Shuru Karo</button>
+    </div>
+    <div id="quizPlay" class="card" hidden>
+      <div class="quiz-head">
+        <span id="quizProgress"></span>
+        <span id="quizTimer" class="timer"></span>
+      </div>
+      <div class="timer-bar"><div id="timerFill"></div></div>
+      <p id="quizQuestion" class="quiz-question"></p>
+      <div id="quizOptions" class="quiz-options"></div>
+    </div>
+    <div id="quizResult" class="card result-card" hidden>
+      <div class="result-emoji">🏆</div>
+      <p id="quizScoreLine" class="result-score"></p>
+      <p id="quizRewardLine" class="meta-line"></p>
+      <button id="shareScoreBtn" class="primary-btn big" type="button" data-i18n="shareScore">Score Share Karo — Dost Ko Challenge</button>
+      <button id="playAgainBtn" class="ghost-btn" type="button" data-i18n="playAgain">Phir Se Khelo (practice)</button>
+    </div>
+    <div class="card">
+      <h3 data-i18n="leaderboard">🏅 Leaderboard</h3>
+      <ol id="leaderboardList" class="leaderboard"></ol>
+      <p class="fineprint" data-i18n="demoNote">“Demo” naam wale score sirf demo data hain, asli user nahi.</p>
+    </div>
+  </section>
+
+  <!-- GIFT -->
+  <section id="view-gift" class="view" hidden>
+    <h2 data-i18n="giftTitle">🎁 Daily Gift</h2>
+    <div class="card gift-card">
+      <div class="gift-emoji" id="giftEmoji">🎁</div>
+      <p class="streak-line"><span data-i18n="streak">Streak</span>: <b id="streakDays">0</b> 🔥</p>
+      <button id="claimGiftBtn" class="primary-btn big" type="button" data-i18n="claimGift">Aaj Ka Gift Lo</button>
+      <p id="giftStatus" class="meta-line"></p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="inviteTitle">👥 Dost Ko Bulao, Dono Ko Coins</h3>
+      <p data-i18n="inviteDesc">Tumhara link kholne wale dost ko welcome coins milenge.</p>
+      <div class="invite-row">
+        <input id="inviteLinkInput" readonly>
+        <button id="copyInviteBtn" class="secondary-btn" type="button" data-i18n="copy">Copy</button>
+      </div>
+      <button id="shareInviteBtn" class="primary-btn big" type="button" data-i18n="shareInvite">Telegram Par Share Karo</button>
+    </div>
+    <div class="card stats-card">
+      <div><b id="statCreates">0</b><span data-i18n="statCreates">Photo banayi</span></div>
+      <div><b id="statShares">0</b><span data-i18n="statShares">Baar share kiya</span></div>
+      <div><b id="statBest">0</b><span data-i18n="statBest">Best quiz score</span></div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button data-go="home" class="nav-btn active" type="button">🏠<span data-i18n="navHome">Home</span></button>
+    <button data-go="create" class="nav-btn" type="button">✨<span data-i18n="navCreate">Create</span></button>
+    <button data-go="challenge" class="nav-btn" type="button">⚔️<span data-i18n="navChallenge">Challenge</span></button>
+    <button data-go="gift" class="nav-btn" type="button">🎁<span data-i18n="navGift">Gift</span></button>
+  </nav>
+  <div id="toast" class="toast" hidden></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
