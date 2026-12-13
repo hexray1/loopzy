@@ -1,0 +1,11 @@
+{
+  "name": "loopzy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LOOPZY — Telegram Mini App: Photo Magic + Dost Challenge + Daily Gift",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 4173"
+  }
+}
