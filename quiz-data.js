@@ -1,0 +1,23 @@
+// Daily quiz bank — Hindi + English. answer = index of correct option.
+export const QUIZ_BANK = [
+  { hi: "Bharat ki rajdhani kaun si hai?", en: "What is the capital of India?", options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"], answer: 1 },
+  { hi: "Suraj ke sabse paas wala grah kaun sa hai?", en: "Which planet is closest to the Sun?", options: ["Venus", "Mars", "Mercury", "Earth"], answer: 2 },
+  { hi: "15 + 27 kitna hota hai?", en: "What is 15 + 27?", options: ["32", "42", "52", "41"], answer: 1 },
+  { hi: "Paani ka chemical formula kya hai?", en: "What is the chemical formula of water?", options: ["CO2", "O2", "H2O", "NaCl"], answer: 2 },
+  { hi: "Cricket me ek over me kitni legal balls hoti hain?", en: "How many legal balls are in one cricket over?", options: ["4", "5", "6", "8"], answer: 2 },
+  { hi: "Duniya ka sabse bada mahasagar kaun sa hai?", en: "Which is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: 3 },
+  { hi: "Ek saal me kitne hafte hote hain (lagbhag)?", en: "About how many weeks are in a year?", options: ["48", "52", "56", "60"], answer: 1 },
+  { hi: "Taj Mahal kis shahar me hai?", en: "In which city is the Taj Mahal?", options: ["Jaipur", "Agra", "Lucknow", "Delhi"], answer: 1 },
+  { hi: "Phone par photo lene wale hisse ko kya kehte hain?", en: "What do we call the part of a phone that takes photos?", options: ["Speaker", "Camera", "Battery", "Charger"], answer: 1 },
+  { hi: "7 × 8 kitna hota hai?", en: "What is 7 × 8?", options: ["54", "56", "64", "48"], answer: 1 },
+  { hi: "Bharat ka rashtriya pashu kaun sa hai?", en: "What is India's national animal?", options: ["Lion", "Elephant", "Bengal Tiger", "Horse"], answer: 2 },
+  { hi: "Christmas kis date ko manaya jata hai?", en: "On which date is Christmas celebrated?", options: ["24 Dec", "25 Dec", "26 Dec", "1 Jan"], answer: 1 },
+  { hi: "Ek ghante me kitne minute hote hain?", en: "How many minutes are in one hour?", options: ["30", "60", "90", "100"], answer: 1 },
+  { hi: "Sabse tez daudne wala janwar kaun sa hai?", en: "Which is the fastest land animal?", options: ["Horse", "Lion", "Cheetah", "Dog"], answer: 2 },
+  { hi: "Internet par website ke pate ko kya kehte hain?", en: "What is a website's address called?", options: ["URL", "PIN", "OTP", "SIM"], answer: 0 },
+  { hi: "Ganga nadi kis sagar me milti hai?", en: "Into which sea/bay does the Ganga flow?", options: ["Arabian Sea", "Bay of Bengal", "Red Sea", "Dead Sea"], answer: 1 },
+  { hi: "100 ka aadha kitna hota hai?", en: "What is half of 100?", options: ["25", "40", "50", "60"], answer: 2 },
+  { hi: "Football team me maidan par kitne khiladi hote hain?", en: "How many players of one football team are on the field?", options: ["9", "10", "11", "12"], answer: 2 },
+  { hi: "Chand par sabse pehle kadam rakhne wale kaun the?", en: "Who was the first person to walk on the Moon?", options: ["Yuri Gagarin", "Neil Armstrong", "Rakesh Sharma", "Buzz Aldrin"], answer: 1 },
+  { hi: "Ek din me kitne ghante hote hain?", en: "How many hours are in a day?", options: ["12", "18", "24", "36"], answer: 2 },
+];
